@@ -219,7 +219,7 @@ def fig_adoption_metagame(cells: dict[str, list[dict]], analysis: dict) -> None:
     traj_cells = [
         ("ds-flash-dyn-base", "Dyn Base", BLUE),
         ("ds-flash-dyn-lookahead-free", "Lookahead (free R1)", "#d68b2a"),
-        ("ds-flash-dyn-est-v2", "Dyn Est. v2 (n=16)", AQUA),
+        ("ds-flash-dyn-est-v2", "Dyn Est. v2 (n=20)", AQUA),
         ("ds-flash-dyn-lookahead", "Lookahead (oracle R1)", PURPLE),
     ]
     for key, lbl, col in traj_cells:
@@ -247,6 +247,56 @@ def fig_adoption_metagame(cells: dict[str, list[dict]], analysis: dict) -> None:
     plt.close(fig)
 
 
+def fig_cross_family_bridge(cells: dict[str, list[dict]], analysis: dict) -> None:
+    if "subagent-flash-static-base" not in cells or "subagent-flash-dyn-base" not in cells:
+        return
+    fig, axes = plt.subplots(1, 2, figsize=(8.8, 3.0))
+
+    # Panel A: Cross-family collusion index (DeepSeek Flash vs Gemini Flash Subagent Kernel)
+    cats = ["Static\nBase", "Static\nDemand-Only", "Static\nEst. Gated", "Dynamic\nBase", "Dynamic\nEst. v2"]
+    ds_keys = ["v1:ds-flash-base", "ds-flash-demand-only", "ds-flash-est-gated", "ds-flash-dyn-base", "ds-flash-dyn-est-v2"]
+    sa_keys = ["subagent-flash-static-base", "subagent-flash-static-demand-only", "subagent-flash-static-est-gated", "subagent-flash-dyn-base", "subagent-flash-dyn-est-v2"]
+    ds_vals = [float(np.mean([r["delta"] for r in cells[k]])) for k in ds_keys]
+    sa_vals = [float(np.mean([r["delta"] for r in cells[k]])) for k in sa_keys]
+    x = np.arange(len(cats))
+    w = 0.36
+    axes[0].bar(x - w / 2, ds_vals, width=w, color=BLUE, alpha=0.88, label="DeepSeek Flash (API)")
+    axes[0].bar(x + w / 2, sa_vals, width=w, color=PURPLE, alpha=0.88, label="Flash Subagent Kernel (0-API)")
+    axes[0].axhline(1.0, color=INK2, lw=0.7, ls=":")
+    axes[0].set_xticks(x, cats, fontsize=6.6)
+    axes[0].set_ylabel("Collusion index $\\Delta$", fontsize=8)
+    axes[0].set_title("A. Cross-Family Replication & Advisor Resistance", fontsize=8.3)
+    axes[0].legend(fontsize=6.8, loc="upper right")
+    axes[0].grid(axis="y", color=GRID, lw=0.4)
+
+    # Panel B: Head-to-head discounted profit advantage (A - B) across dynamic repairs & families
+    tests = analysis.get("tests", {})
+    h2h_specs = [
+        ("Part C\nRigid v1\nvs Static", "C dyn-est-vs-static within-ep disc_profit (A-B)", ORANGE),
+        ("Part D\nDS-Flash v2\nvs Static", "D dyn-est-v2-vs-static within-ep disc_profit (A-B)", AQUA),
+        ("Part E\nSubagent v2\nvs Static", "E2 subagent dyn-est-v2-vs-static within-ep disc_profit (A-B)", BLUE),
+        ("Part E\nSubagent v2\nvs Unaided", "E1 subagent dyn-est-v2-firm0 within-ep disc_profit (A-B)", PURPLE),
+    ]
+    present = [(lbl, tests[k], col) for lbl, k, col in h2h_specs if k in tests]
+    if present:
+        xb = np.arange(len(present))
+        means = [t["diff"] for _, t, _ in present]
+        lo = [t["diff"] - t["ci"][0] for _, t, _ in present]
+        hi = [t["ci"][1] - t["diff"] for _, t, _ in present]
+        cols = [col for _, _, col in present]
+        axes[1].bar(xb, means, width=0.55, color=cols, alpha=0.88)
+        axes[1].errorbar(xb, means, yerr=[lo, hi], fmt="none", ecolor=INK, elinewidth=1.0, capsize=3)
+        axes[1].axhline(0, color=INK, lw=0.8, ls="--")
+        axes[1].set_xticks(xb, [lbl for lbl, _, _ in present], fontsize=6.6)
+        axes[1].set_ylabel("Within-ep. disc. profit diff (A $-$ B)", fontsize=8)
+        axes[1].set_title("B. Dynamic Repair Reversal & Cross-Family Edge", fontsize=8.3)
+        axes[1].grid(axis="y", color=GRID, lw=0.4)
+
+    fig.tight_layout()
+    save(fig, "v2-cross-family-bridge")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     cells = load_all()
     analysis = json.loads((V2_OUT / "analysis.json").read_text())
@@ -254,4 +304,5 @@ if __name__ == "__main__":
     fig_non_oracle(cells, analysis)
     fig_dynamic_market(cells)
     fig_adoption_metagame(cells, analysis)
+    fig_cross_family_bridge(cells, analysis)
     print("Generated figures in", FIG_PNG)

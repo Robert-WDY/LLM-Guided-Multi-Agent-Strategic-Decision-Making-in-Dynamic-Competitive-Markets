@@ -1,0 +1,150 @@
+{
+  "state_aware": [
+    {
+      "seed": 0,
+      "state_aware": true,
+      "delta": 0.336623065342446,
+      "price_index": 0.4600000000000001,
+      "disc_profit": 2.437321581928411,
+      "final_goodwill": 0.5848687876450506,
+      "mean_last15_price": 1.6789581847270212
+    },
+    {
+      "seed": 1,
+      "state_aware": true,
+      "delta": 0.08849746998950045,
+      "price_index": 0.32500000000000007,
+      "disc_profit": 1.099119226424392,
+      "final_goodwill": 0.7557168549402928,
+      "mean_last15_price": 1.4925651785142113
+    },
+    {
+      "seed": 2,
+      "state_aware": true,
+      "delta": 0.5130606777863909,
+      "price_index": 0.4999999999999996,
+      "disc_profit": 3.4619427882468488,
+      "final_goodwill": 0.5210873982555464,
+      "mean_last15_price": 1.7341857421234086
+    },
+    {
+      "seed": 3,
+      "state_aware": true,
+      "delta": 0.1515499885075187,
+      "price_index": 0.20000000000000007,
+      "disc_profit": 1.4369666103331595,
+      "final_goodwill": 0.5494466180157087,
+      "mean_last15_price": 1.3199790616504985
+    },
+    {
+      "seed": 4,
+      "state_aware": true,
+      "delta": 0.29755202124585634,
+      "price_index": 0.35,
+      "disc_profit": 2.317837243747108,
+      "final_goodwill": 0.6542070485593514,
+      "mean_last15_price": 1.5270824018869538
+    },
+    {
+      "seed": 5,
+      "state_aware": true,
+      "delta": 0.2743695329482683,
+      "price_index": 0.31499999999999995,
+      "disc_profit": 2.1245825393778786,
+      "final_goodwill": 0.6532977648337565,
+      "mean_last15_price": 1.478758289165114
+    },
+    {
+      "seed": 6,
+      "state_aware": true,
+      "delta": 0.032578154215006525,
+      "price_index": 0.27499999999999963,
+      "disc_profit": 0.7776922306138054,
+      "final_goodwill": 0.5685155317092698,
+      "mean_last15_price": 1.4235307317687256
+    },
+    {
+      "seed": 7,
+      "state_aware": true,
+      "delta": 0.25854715691991015,
+      "price_index": 0.29499999999999993,
+      "disc_profit": 2.0587712456581198,
+      "final_goodwill": 0.7090492095893359,
+      "mean_last15_price": 1.45114451046692
+    }
+  ],
+  "price_only": [
+    {
+      "seed": 0,
+      "state_aware": false,
+      "delta": 0.10043098634877468,
+      "price_index": 0.17499999999999982,
+      "disc_profit": 1.1419163765117528,
+      "final_goodwill": 0.5282381496571938,
+      "mean_last15_price": 1.2854618382777556
+    },
+    {
+      "seed": 1,
+      "state_aware": false,
+      "delta": 0.27823310010072266,
+      "price_index": 0.42999999999999994,
+      "disc_profit": 2.1880317836246332,
+      "final_goodwill": 0.5185097301901045,
+      "mean_last15_price": 1.63753751667973
+    },
+    {
+      "seed": 2,
+      "state_aware": false,
+      "delta": 0.29830954759226824,
+      "price_index": 0.12500000000000003,
+      "disc_profit": 2.2602398459806112,
+      "final_goodwill": 0.5084839107089666,
+      "mean_last15_price": 1.2164273915322708
+    },
+    {
+      "seed": 3,
+      "state_aware": false,
+      "delta": 0.23086485976955573,
+      "price_index": 0.38999999999999996,
+      "disc_profit": 1.8797221034708833,
+      "final_goodwill": 0.6085155445487301,
+      "mean_last15_price": 1.5823099592833418
+    },
+    {
+      "seed": 4,
+      "state_aware": false,
+      "delta": 0.3034784098183924,
+      "price_index": 0.7000000000000005,
+      "disc_profit": 2.3522278163119306,
+      "final_goodwill": 0.5025001966186785,
+      "mean_last15_price": 2.0103235291053503
+    },
+    {
+      "seed": 5,
+      "state_aware": false,
+      "delta": 0.31614301025970926,
+      "price_index": 0.4100000000000003,
+      "disc_profit": 2.358061370565875,
+      "final_goodwill": 0.5614181281164414,
+      "mean_last15_price": 1.6099237379815363
+    },
+    {
+      "seed": 6,
+      "state_aware": false,
+      "delta": 0.2016021084489947,
+      "price_index": 0.39999999999999997,
+      "disc_profit": 1.7464938806426633,
+      "final_goodwill": 0.5507819680742584,
+      "mean_last15_price": 1.5961168486324389
+    },
+    {
+      "seed": 7,
+      "state_aware": false,
+      "delta": 0.26323045784224364,
+      "price_index": 0.3350000000000001,
+      "disc_profit": 2.0853564524649717,
+      "final_goodwill": 0.533400756366782,
+      "mean_last15_price": 1.5063720678633084
+    }
+  ]
+}

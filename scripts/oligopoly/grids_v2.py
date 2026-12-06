@@ -84,9 +84,17 @@ PART_D = [
     cell("ds-flash-dyn-est-v2-vs-static", ["ds-flash"] * 2, advisor=["dyn_est_v2", "dyn_static_br"], seeds=S20, **DYN_KW),
 ]
 
+PART_E = [
+    cell("subagent-flash-dyn-base", ["subagent-flash"] * 2, seeds=S20, **DYN_KW),
+    cell("subagent-flash-dyn-est-v2", ["subagent-flash"] * 2, advisor="dyn_est_v2", seeds=S20, **DYN_KW),
+    cell("subagent-flash-dyn-est-v2-firm0", ["subagent-flash"] * 2, advisor="dyn_est_v2", advisor_firms=[0], seeds=S20, **DYN_KW),
+    cell("subagent-flash-dyn-est-v2-vs-static", ["subagent-flash"] * 2, advisor=["dyn_est_v2", "dyn_static_br"], seeds=S20, **DYN_KW),
+]
+
 PHASES: dict[str, list[dict]] = {
     "part_a": PART_A,
     "part_b": PART_B,
     "part_c": PART_C,
     "part_d": PART_D,
+    "part_e": PART_E,
 }

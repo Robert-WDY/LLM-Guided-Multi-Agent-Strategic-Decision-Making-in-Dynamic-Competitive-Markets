@@ -94,3 +94,11 @@ Part C 中期审计发现两个直接决定解释的机制：
 - `ds-flash-dyn-lookahead-free`（20 局）：去掉第 1 轮动态 Nash 价格泄露，只从第 2 轮起给动态前瞻建议，隔离“市场倾覆”究竟源于无首轮锚定还是估计器。
 - `ds-flash-dyn-est-v2`（20 局）：修复条件数过严误弃权，并在前 4 轮弃权期给出“早期商誉窗口适度试探”提示。
 - `ds-flash-dyn-est-v2-vs-static`（20 局）：`dyn_est_v2` 对抗 `dyn_static_br`，检验修复首轮被动高开后非 Oracle 动态估计顾问能否在真实对抗中胜出。
+
+---
+
+## 附录 B：Part E 零 API Flash Subagent 内核动态元博弈与 `MarketEnv` 跨阶段迁移（2026-12-06）
+
+在 100% 补齐 Part A（72/72）与 Part D（60/60，仅使用 `ds-flash`）并完成零 token 动态 Q-learning（$\Delta\approx 0.24$）与忠诚度相变扫描后，为严控外部 API 成本并消除“仅两家中国模型提供商”局限，构建零外部 API 成本的 **Flash Subagent 决策内核**（`pricing-kernel`，`model="flash"`）承担多智能体定价主体，开展两项高价值实验：
+- **H-E1（动态 2×2 采纳元博弈与跨模型族复现，48 局，`rounds=30, window=10, seeds 100..111`）**：在 `DynamicLogitMarket` 中运行 `subagent-flash-dyn-base`、`subagent-flash-dyn-est-v2-firm0`、`subagent-flash-dyn-est-v2` 与 `subagent-flash-dyn-est-v2-vs-static`，检验跨模型族下非先知动态估计顾问是否仍收敛至近马尔可夫 Nash、战胜静态近视对手，并形成动态占优策略囚徒困境。
+- **H-E2（Stage 1/2 原生 20 维 `MarketEnv` 实时多智能体桥接验证，30 局，`seeds 100..109`）**：3 家 Flash Subagent 在 `configs/market_v4.yaml` 的生鲜零售市场中竞争 10 轮，对比无顾问基线、`bridge_ungated` 与 `bridge_gated`，实证检验 Stage-2 不确定性门控在结构失配的真实复杂环境中的拦错价值。

@@ -1,0 +1,41 @@
+{
+  "baseline": {
+    "mode": "baseline",
+    "seeds": 50,
+    "mean_episode_profit": 425203.4112,
+    "opportunities": 0,
+    "executed": 0,
+    "abstained": 0,
+    "coverage": 0.0,
+    "losses": 0,
+    "loss_rate": 0.0,
+    "cp_9875_upper": 1.0,
+    "mean_executed_gain": 0.0
+  },
+  "est_ungated": {
+    "mode": "est_ungated",
+    "seeds": 50,
+    "mean_episode_profit": 962577.5871999998,
+    "opportunities": 300,
+    "executed": 300,
+    "abstained": 0,
+    "coverage": 1.0,
+    "losses": 26,
+    "loss_rate": 0.08666666666666667,
+    "cp_9875_upper": 0.1300845818545796,
+    "mean_executed_gain": 86119.00863333333
+  },
+  "est_gated": {
+    "mode": "est_gated",
+    "seeds": 50,
+    "mean_episode_profit": 440550.6267999999,
+    "opportunities": 300,
+    "executed": 22,
+    "abstained": 278,
+    "coverage": 0.07333333333333333,
+    "losses": 7,
+    "loss_rate": 0.3181818181818182,
+    "cp_9875_upper": 0.5780727879023818,
+    "mean_executed_gain": 31349.85227272727
+  }
+}

@@ -95,7 +95,7 @@ def load_all() -> dict[str, list[dict]]:
                 if line.strip():
                     s = json.loads(line)
                     cells[f"v1:{s['cell']}"].append(s)
-    for ph in ("part_a", "part_b", "part_c", "part_d"):
+    for ph in ("part_a", "part_b", "part_c", "part_d", "part_e", "part_e_static"):
         p = V2_OUT / ph / "summaries.jsonl"
         if p.exists():
             for line in p.read_text().splitlines():
@@ -311,6 +311,57 @@ def main() -> None:
             "diff": float((ga - gb).mean()), "ci": paired_boot_ci(ga - gb),
             "p": paired_sign_flip_p(ga - gb, "greater"), "n": len(common),
         }
+
+    # Part E contrasts (Zero-API Flash Subagent Kernel: Dynamic 2x2 meta-game & cross-family replication)
+    add("E1 subagent dyn-est-v2 vs dyn-base (price_index)", paired_test(cells, "subagent-flash-dyn-est-v2", "subagent-flash-dyn-base", "price_index", "less"))
+    add("E1 subagent dyn-est-v2 vs dyn-base (delta)", paired_test(cells, "subagent-flash-dyn-est-v2", "subagent-flash-dyn-base", "delta", "less"))
+    add("E1 subagent dyn-est-v2-firm0 within-ep delta (A-B)", paired_test(cells, "subagent-flash-dyn-est-v2-firm0", "subagent-flash-dyn-est-v2-firm0", "delta_by_firm", "greater", 0, 1))
+    add("E2 subagent dyn-est-v2-vs-static within-ep delta (A-B)", paired_test(cells, "subagent-flash-dyn-est-v2-vs-static", "subagent-flash-dyn-est-v2-vs-static", "delta_by_firm", "greater", 0, 1))
+    for label, cname in [
+        ("E1 subagent dyn-est-v2-firm0", "subagent-flash-dyn-est-v2-firm0"),
+        ("E2 subagent dyn-est-v2-vs-static", "subagent-flash-dyn-est-v2-vs-static"),
+    ]:
+        rmap = {r["seed"]: r for r in cells.get(cname, [])}
+        if rmap:
+            cs = sorted(rmap)
+            va = np.array([rmap[s]["discounted_profit_by_firm"][0] / rmap[s]["scale"] for s in cs])
+            vb = np.array([rmap[s]["discounted_profit_by_firm"][1] / rmap[s]["scale"] for s in cs])
+            ga = np.array([rmap[s]["final_goodwill_by_firm"][0] for s in cs])
+            gb = np.array([rmap[s]["final_goodwill_by_firm"][1] for s in cs])
+            tests[f"{label} within-ep disc_profit (A-B)"] = {
+                "mean_a": float(va.mean()), "mean_b": float(vb.mean()),
+                "diff": float((va - vb).mean()), "ci": paired_boot_ci(va - vb),
+                "p": paired_sign_flip_p(va - vb, "greater"), "n": len(cs),
+            }
+            tests[f"{label} within-ep goodwill (A-B)"] = {
+                "diff": float((ga - gb).mean()), "ci": paired_boot_ci(ga - gb),
+                "p": paired_sign_flip_p(ga - gb, "greater"), "n": len(cs),
+            }
+    if all(k in cells for k in ("subagent-flash-dyn-base", "subagent-flash-dyn-est-v2-firm0", "subagent-flash-dyn-est-v2")):
+        base_r = {r["seed"]: r for r in cells["subagent-flash-dyn-base"]}
+        uni_r = {r["seed"]: r for r in cells["subagent-flash-dyn-est-v2-firm0"]}
+        both_r = {r["seed"]: r for r in cells["subagent-flash-dyn-est-v2"]}
+        seeds = sorted(set(base_r) & set(uni_r) & set(both_r))
+        u_none = np.array([np.mean(base_r[s]["delta_by_firm"]) for s in seeds])
+        u_adopt_uni = np.array([uni_r[s]["delta_by_firm"][0] for s in seeds])
+        u_rival_uni = np.array([uni_r[s]["delta_by_firm"][1] for s in seeds])
+        u_both = np.array([np.mean(both_r[s]["delta_by_firm"]) for s in seeds])
+        meta_2x2["dynamic_subagent_flash"] = {
+            "n": len(seeds),
+            "none_none": float(u_none.mean()),
+            "adopt_when_rival_not": float(u_adopt_uni.mean()),
+            "not_when_rival_adopts": float(u_rival_uni.mean()),
+            "both_both": float(u_both.mean()),
+            "within_ep_advantage": float((u_adopt_uni - u_rival_uni).mean()),
+            "within_ep_p": paired_sign_flip_p(u_adopt_uni - u_rival_uni, "greater"),
+            "adopt_gain_vs_none_mean": float((u_adopt_uni - u_none).mean()),
+            "adopt_gain_vs_none_ci": paired_boot_ci(u_adopt_uni - u_none),
+            "bilateral_loss_vs_none": float((u_both - u_none).mean()),
+            "bilateral_loss_vs_none_ci": paired_boot_ci(u_both - u_none),
+        }
+    add("E3 subagent static demand-only vs base (price_index)", paired_test(cells, "subagent-flash-static-demand-only", "subagent-flash-static-base", "price_index", "less"))
+    add("E3 subagent static est-gated vs base (price_index)", paired_test(cells, "subagent-flash-static-est-gated", "subagent-flash-static-base", "price_index", "less"))
+    add("E3 subagent static est-gated vs base (delta)", paired_test(cells, "subagent-flash-static-est-gated", "subagent-flash-static-base", "delta", "less"))
 
     # Holm correction over Part B & Part C primary family tests
     family = {k: v["p"] for k, v in tests.items() if k.startswith("H-")}

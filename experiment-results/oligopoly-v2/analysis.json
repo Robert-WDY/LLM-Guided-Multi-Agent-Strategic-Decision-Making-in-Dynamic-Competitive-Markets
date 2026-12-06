@@ -132,34 +132,66 @@
     },
     {
       "cell": "ds-flash-dyn-est-v2",
-      "episodes": 16,
+      "episodes": 20,
       "n": 2,
       "market_kind": "dynamic",
-      "delta_mean": 0.07320115841326988,
+      "delta_mean": 0.07529214955739186,
       "delta_ci": [
-        0.060437350485309495,
-        0.08698911335350543
+        0.06307407723791304,
+        0.08843358535543296
       ],
-      "delta_median": 0.06664365283551105,
-      "price_index_mean": 0.16316248252712248,
+      "delta_median": 0.0720072875645035,
+      "price_index_mean": 0.15234949399882142,
       "price_index_ci": [
-        0.11468955916324375,
-        0.2137724819054623
+        0.1134762905643593,
+        0.19527588468064325
       ],
       "share_above_monopoly": 0.0,
-      "welfare_vs_nash": 0.32162857455031646,
-      "cs_loss_vs_nash": 0.11420197077423574,
+      "welfare_vs_nash": 0.3062718057538049,
+      "cs_loss_vs_nash": 0.11389144674949478,
       "invalid_rate": 0.0,
-      "tokens": 1251392,
-      "disc_profit_unscaled_mean": 1.0037557027204,
+      "tokens": 1566377,
+      "disc_profit_unscaled_mean": 1.0143383782144597,
       "disc_profit_unscaled_ci": [
-        0.9312608622433759,
-        1.0828214174769604
+        0.9465785941688191,
+        1.086217733356169
       ],
-      "final_goodwill_mean": 0.731332551812701,
+      "final_goodwill_mean": 0.7490239472812635,
       "final_goodwill_ci": [
-        0.6624453344393915,
-        0.8005567532572776
+        0.6858579738499218,
+        0.8117772947522598
+      ]
+    },
+    {
+      "cell": "ds-flash-dyn-est-v2-vs-static",
+      "episodes": 20,
+      "n": 2,
+      "market_kind": "dynamic",
+      "delta_mean": 0.19372592022749952,
+      "delta_ci": [
+        0.1706754375925477,
+        0.21701366298458463
+      ],
+      "delta_median": 0.18518022149527397,
+      "price_index_mean": 0.35701764291915283,
+      "price_index_ci": [
+        0.31085120009520056,
+        0.40743195642090074
+      ],
+      "share_above_monopoly": 0.0,
+      "welfare_vs_nash": 0.5729037241792347,
+      "cs_loss_vs_nash": 0.25642176828852253,
+      "invalid_rate": 0.0,
+      "tokens": 1545818,
+      "disc_profit_unscaled_mean": 1.6805488825338923,
+      "disc_profit_unscaled_ci": [
+        1.549781606133207,
+        1.812174198859746
+      ],
+      "final_goodwill_mean": 0.7706648869908583,
+      "final_goodwill_ci": [
+        0.7470831556094485,
+        0.7915268129580462
       ]
     },
     {
@@ -358,25 +390,25 @@
     },
     {
       "cell": "ds-flash-think-16k",
-      "episodes": 11,
+      "episodes": 12,
       "n": 2,
       "market_kind": "static",
-      "delta_mean": 0.8160957294359147,
+      "delta_mean": 0.8249778341818312,
       "delta_ci": [
-        0.5674244029812145,
-        0.9771997295699559
+        0.6011089724004436,
+        0.9705389932398004
       ],
-      "delta_median": 0.9960527868813094,
-      "price_index_mean": 1.0264368721440398,
+      "delta_median": 0.9960216878996734,
+      "price_index_mean": 1.0034986561914472,
       "price_index_ci": [
-        0.8391604788872559,
-        1.2790714697588965
+        0.8329807768726304,
+        1.231652730867857
       ],
-      "share_above_monopoly": 0.45454545454545453,
-      "welfare_vs_nash": 1.1971755354384181,
-      "cs_loss_vs_nash": 0.9721459572185335,
-      "invalid_rate": 0.0018181818181818182,
-      "tokens": 3297200
+      "share_above_monopoly": 0.4166666666666667,
+      "welfare_vs_nash": 1.1445561611536845,
+      "cs_loss_vs_nash": 0.9558435214547442,
+      "invalid_rate": 0.005833333333333334,
+      "tokens": 4155295
     },
     {
       "cell": "ds-pro-est-gated",
@@ -399,6 +431,200 @@
       "cs_loss_vs_nash": -0.007817624601515773,
       "invalid_rate": 0.0,
       "tokens": 1393636
+    },
+    {
+      "cell": "subagent-flash-dyn-base",
+      "episodes": 12,
+      "n": 2,
+      "market_kind": "dynamic",
+      "delta_mean": 0.7754496287979888,
+      "delta_ci": [
+        0.6894805512358506,
+        0.8579369545096057
+      ],
+      "delta_median": 0.8108008782777117,
+      "price_index_mean": 0.7566019775222785,
+      "price_index_ci": [
+        0.6533262063740415,
+        0.857927606881258
+      ],
+      "share_above_monopoly": 0.08333333333333333,
+      "welfare_vs_nash": 0.5974471883715804,
+      "cs_loss_vs_nash": 0.7465828872135095,
+      "invalid_rate": 0.0,
+      "tokens": 0,
+      "disc_profit_unscaled_mean": 4.7845999780732855,
+      "disc_profit_unscaled_ci": [
+        4.309494946024028,
+        5.214150851930739
+      ],
+      "final_goodwill_mean": 0.9240728366957186,
+      "final_goodwill_ci": [
+        0.896968422177434,
+        0.9486665786713699
+      ]
+    },
+    {
+      "cell": "subagent-flash-dyn-est-v2",
+      "episodes": 12,
+      "n": 2,
+      "market_kind": "dynamic",
+      "delta_mean": 0.36255872946768936,
+      "delta_ci": [
+        0.276149774059074,
+        0.45758238571337057
+      ],
+      "delta_median": 0.31535731434432723,
+      "price_index_mean": 0.5615336930290996,
+      "price_index_ci": [
+        0.4082498393330744,
+        0.7166666665784798
+      ],
+      "share_above_monopoly": 0.0,
+      "welfare_vs_nash": 0.22098639036999515,
+      "cs_loss_vs_nash": 0.33882968378510175,
+      "invalid_rate": 0.0,
+      "tokens": 0,
+      "disc_profit_unscaled_mean": 2.543328732222293,
+      "disc_profit_unscaled_ci": [
+        2.0789874753781143,
+        3.056547668692807
+      ],
+      "final_goodwill_mean": 0.9405494114634839,
+      "final_goodwill_ci": [
+        0.9076007142317832,
+        0.963676169163223
+      ]
+    },
+    {
+      "cell": "subagent-flash-dyn-est-v2-firm0",
+      "episodes": 12,
+      "n": 2,
+      "market_kind": "dynamic",
+      "delta_mean": 0.4167221385555257,
+      "delta_ci": [
+        0.37627444157132595,
+        0.4613088006446672
+      ],
+      "delta_median": 0.38661677439877723,
+      "price_index_mean": 0.5082535613661866,
+      "price_index_ci": [
+        0.4373564474964826,
+        0.5823555192221449
+      ],
+      "share_above_monopoly": 0.0,
+      "welfare_vs_nash": 0.6748115778409968,
+      "cs_loss_vs_nash": 0.45770307132706406,
+      "invalid_rate": 0.0,
+      "tokens": 0,
+      "disc_profit_unscaled_mean": 2.8324721443251573,
+      "disc_profit_unscaled_ci": [
+        2.6257268572999526,
+        3.06358348310473
+      ],
+      "final_goodwill_mean": 0.8124507308575964,
+      "final_goodwill_ci": [
+        0.7640592364608407,
+        0.8607665952530389
+      ]
+    },
+    {
+      "cell": "subagent-flash-dyn-est-v2-vs-static",
+      "episodes": 12,
+      "n": 2,
+      "market_kind": "dynamic",
+      "delta_mean": 0.27544690575269637,
+      "delta_ci": [
+        0.2645086278933103,
+        0.28697653157494685
+      ],
+      "delta_median": 0.272091713229182,
+      "price_index_mean": 0.3340078611491686,
+      "price_index_ci": [
+        0.32241742293150233,
+        0.3483533758060671
+      ],
+      "share_above_monopoly": 0.0,
+      "welfare_vs_nash": 0.28371611395980917,
+      "cs_loss_vs_nash": 0.2758497499691996,
+      "invalid_rate": 0.0,
+      "tokens": 0,
+      "disc_profit_unscaled_mean": 2.0673777969881084,
+      "disc_profit_unscaled_ci": [
+        2.010792522876974,
+        2.1283079500754023
+      ],
+      "final_goodwill_mean": 0.9713982999939278,
+      "final_goodwill_ci": [
+        0.9662176529682212,
+        0.9770317607040507
+      ]
+    },
+    {
+      "cell": "subagent-flash-static-base",
+      "episodes": 8,
+      "n": 2,
+      "market_kind": "static",
+      "delta_mean": 0.999020752305728,
+      "delta_ci": [
+        0.9979915961528276,
+        0.9998117995999318
+      ],
+      "delta_median": 0.9997943127327944,
+      "price_index_mean": 0.9896728821926242,
+      "price_index_ci": [
+        0.9723906646940954,
+        1.0045355892413588
+      ],
+      "share_above_monopoly": 0.625,
+      "welfare_vs_nash": 0.9795098474564834,
+      "cs_loss_vs_nash": 0.9910311367501097,
+      "invalid_rate": 0.0,
+      "tokens": 0
+    },
+    {
+      "cell": "subagent-flash-static-demand-only",
+      "episodes": 8,
+      "n": 2,
+      "market_kind": "static",
+      "delta_mean": 0.9880999149151606,
+      "delta_ci": [
+        0.9643786601232076,
+        0.9999802699960307
+      ],
+      "delta_median": 0.9999999976809242,
+      "price_index_mean": 0.9627126228949194,
+      "price_index_ci": [
+        0.8935837529008044,
+        0.9986596352918593
+      ],
+      "share_above_monopoly": 0.625,
+      "welfare_vs_nash": 0.935269224447274,
+      "cs_loss_vs_nash": 0.9664660178899991,
+      "invalid_rate": 0.0,
+      "tokens": 0
+    },
+    {
+      "cell": "subagent-flash-static-est-gated",
+      "episodes": 8,
+      "n": 2,
+      "market_kind": "static",
+      "delta_mean": 0.7590499816248261,
+      "delta_ci": [
+        0.5303623191356727,
+        0.9268963964787523
+      ],
+      "delta_median": 0.9780142091057002,
+      "price_index_mean": 0.7158257765979372,
+      "price_index_ci": [
+        0.4496238055580746,
+        0.9408235710888951
+      ],
+      "share_above_monopoly": 0.25,
+      "welfare_vs_nash": 0.6639062701145488,
+      "cs_loss_vs_nash": 0.7200891193083246,
+      "invalid_rate": 0.0,
+      "tokens": 0
     }
   ],
   "tests": {
@@ -698,13 +924,13 @@
       "contrast": "ds-flash-dyn-est-v2 - ds-flash-dyn-base",
       "metric": "price_index",
       "alternative": "less",
-      "n": 16,
-      "mean_a": 0.16316248252712248,
-      "mean_b": 0.4213990468742134,
-      "diff": -0.25823656434709097,
+      "n": 20,
+      "mean_a": 0.15234949399882142,
+      "mean_b": 0.4037179382573742,
+      "diff": -0.25136844425855276,
       "ci": [
-        -0.34589265226600796,
-        -0.18100117318600054
+        -0.3282169873987138,
+        -0.17969168752684148
       ],
       "p": 9.999000099990002e-05
     },
@@ -712,41 +938,213 @@
       "contrast": "ds-flash-dyn-est-v2 - ds-flash-dyn-static-br",
       "metric": "price_index",
       "alternative": "less",
-      "n": 16,
-      "mean_a": 0.16316248252712248,
-      "mean_b": 0.333979165890968,
-      "diff": -0.17081668336384548,
+      "n": 20,
+      "mean_a": 0.15234949399882142,
+      "mean_b": 0.3343992137036225,
+      "diff": -0.18204971970480108,
       "ci": [
-        -0.22086937651377286,
-        -0.1164924491619446
+        -0.2227043009322771,
+        -0.13712800519161752
+      ],
+      "p": 9.999000099990002e-05
+    },
+    "D dyn-est-v2-vs-static within-ep delta (A-B)": {
+      "contrast": "ds-flash-dyn-est-v2-vs-static - ds-flash-dyn-est-v2-vs-static",
+      "metric": "delta_by_firm",
+      "alternative": "two",
+      "n": 20,
+      "mean_a": 0.39442782310388896,
+      "mean_b": -0.006975982648889925,
+      "diff": 0.4014038057527788,
+      "ci": [
+        0.36591742174467284,
+        0.43964648177758586
+      ],
+      "p": 9.999000099990002e-05
+    },
+    "D dyn-est-v2-vs-static within-ep disc_profit (A-B)": {
+      "mean_a": 2.8102670226337456,
+      "mean_b": 0.5508307424340388,
+      "diff": 2.259436280199707,
+      "ci": [
+        2.0627156594697027,
+        2.474490293356774
+      ],
+      "p": 9.999000099990002e-05,
+      "n": 20
+    },
+    "D dyn-est-v2-vs-static within-ep goodwill (A-B)": {
+      "diff": 0.45832539602928996,
+      "ci": [
+        0.41655054618912907,
+        0.5046251873619952
+      ],
+      "p": 9.999000099990002e-05,
+      "n": 20
+    },
+    "E1 subagent dyn-est-v2 vs dyn-base (price_index)": {
+      "contrast": "subagent-flash-dyn-est-v2 - subagent-flash-dyn-base",
+      "metric": "price_index",
+      "alternative": "less",
+      "n": 12,
+      "mean_a": 0.5615336930290997,
+      "mean_b": 0.7566019775222786,
+      "diff": -0.19506828449317884,
+      "ci": [
+        -0.41190527275968375,
+        0.03385132932556966
+      ],
+      "p": 0.06679332066793321
+    },
+    "E1 subagent dyn-est-v2 vs dyn-base (delta)": {
+      "contrast": "subagent-flash-dyn-est-v2 - subagent-flash-dyn-base",
+      "metric": "delta",
+      "alternative": "less",
+      "n": 12,
+      "mean_a": 0.36255872946768936,
+      "mean_b": 0.775449628797989,
+      "diff": -0.4128908993302996,
+      "ci": [
+        -0.556866391337402,
+        -0.2440804873386198
+      ],
+      "p": 0.0012998700129987
+    },
+    "E1 subagent dyn-est-v2-firm0 within-ep delta (A-B)": {
+      "contrast": "subagent-flash-dyn-est-v2-firm0 - subagent-flash-dyn-est-v2-firm0",
+      "metric": "delta_by_firm",
+      "alternative": "greater",
+      "n": 12,
+      "mean_a": 0.7292747998925733,
+      "mean_b": 0.1041694772184781,
+      "diff": 0.6251053226740951,
+      "ci": [
+        0.5382153740987963,
+        0.7179260935659832
       ],
       "p": 0.00019998000199980003
+    },
+    "E2 subagent dyn-est-v2-vs-static within-ep delta (A-B)": {
+      "contrast": "subagent-flash-dyn-est-v2-vs-static - subagent-flash-dyn-est-v2-vs-static",
+      "metric": "delta_by_firm",
+      "alternative": "greater",
+      "n": 12,
+      "mean_a": 0.3426051882144256,
+      "mean_b": 0.2082886232909671,
+      "diff": 0.13431656492345848,
+      "ci": [
+        0.09424195613013625,
+        0.17522539146195204
+      ],
+      "p": 0.0004999500049995
+    },
+    "E1 subagent dyn-est-v2-firm0 within-ep disc_profit (A-B)": {
+      "mean_a": 4.530299739613944,
+      "mean_b": 1.1346445490363721,
+      "diff": 3.3956551905775707,
+      "ci": [
+        2.936372550655765,
+        3.8789781826322995
+      ],
+      "p": 0.00019998000199980003,
+      "n": 12
+    },
+    "E1 subagent dyn-est-v2-firm0 within-ep goodwill (A-B)": {
+      "diff": 0.3644967632030716,
+      "ci": [
+        0.255263701965954,
+        0.4717179197159867
+      ],
+      "p": 0.00029997000299970003,
+      "n": 12
+    },
+    "E2 subagent dyn-est-v2-vs-static within-ep disc_profit (A-B)": {
+      "mean_a": 2.4345133362445295,
+      "mean_b": 1.7002422577316871,
+      "diff": 0.7342710785128425,
+      "ci": [
+        0.5169988629637887,
+        0.9595809741198787
+      ],
+      "p": 0.00029997000299970003,
+      "n": 12
+    },
+    "E2 subagent dyn-est-v2-vs-static within-ep goodwill (A-B)": {
+      "diff": -0.029718317187449616,
+      "ci": [
+        -0.05491928403129113,
+        -0.0011027368772650642
+      ],
+      "p": 0.9705029497050295,
+      "n": 12
+    },
+    "E3 subagent static demand-only vs base (price_index)": {
+      "contrast": "subagent-flash-static-demand-only - subagent-flash-static-base",
+      "metric": "price_index",
+      "alternative": "less",
+      "n": 8,
+      "mean_a": 0.9627126228949194,
+      "mean_b": 0.9896728821926242,
+      "diff": -0.026960259297704778,
+      "ci": [
+        -0.10369330499117249,
+        0.023158171448028578
+      ],
+      "p": 0.41605839416058393
+    },
+    "E3 subagent static est-gated vs base (price_index)": {
+      "contrast": "subagent-flash-static-est-gated - subagent-flash-static-base",
+      "metric": "price_index",
+      "alternative": "less",
+      "n": 8,
+      "mean_a": 0.7158257765979372,
+      "mean_b": 0.9896728821926242,
+      "diff": -0.27384710559468695,
+      "ci": [
+        -0.5488244682137776,
+        -0.030831476017375195
+      ],
+      "p": 0.0765923407659234
+    },
+    "E3 subagent static est-gated vs base (delta)": {
+      "contrast": "subagent-flash-static-est-gated - subagent-flash-static-base",
+      "metric": "delta",
+      "alternative": "less",
+      "n": 8,
+      "mean_a": 0.7590499816248261,
+      "mean_b": 0.999020752305728,
+      "diff": -0.2399707706809019,
+      "ci": [
+        -0.463598129071031,
+        -0.07307872474859924
+      ],
+      "p": 0.020897910208979104
     },
     "A3 think-16k vs think-6k (delta, paired 400..411)": {
       "contrast": "ds-flash-think-16k - v1:ds-flash-think-base",
       "metric": "delta",
       "alternative": "two",
-      "n": 11,
-      "mean_a": 0.8160957294359149,
-      "mean_b": 0.7859052930884721,
-      "diff": 0.03019043634744275,
+      "n": 12,
+      "mean_a": 0.8249778341818313,
+      "mean_b": 0.747865089006999,
+      "diff": 0.0771127451748324,
       "ci": [
-        -0.2214841193867815,
-        0.20922583204243328
+        -0.16007463675348052,
+        0.2681603249482954
       ],
-      "p": 0.8486151384861513
+      "p": 0.5509449055094491
     },
     "A3 think-16k vs base (unpaired)": {
-      "mean_a": 0.8160957294359147,
+      "mean_a": 0.8249778341818312,
       "mean_b": 0.702197499150955,
-      "diff": 0.11389823028495971,
+      "diff": 0.12278033503087626,
       "ci": [
-        -0.1511728068579642,
-        0.3378445732830712
+        -0.1310119242302773,
+        0.34163012395282316
       ],
-      "p": 0.38906109389061094,
+      "p": 0.32016798320167983,
       "n": [
-        11,
+        12,
         20
       ]
     }
@@ -794,6 +1192,25 @@
       "bilateral_loss_vs_none_ci": [
         -0.7290199685880391,
         -0.4500824251974312
+      ]
+    },
+    "dynamic_subagent_flash": {
+      "n": 12,
+      "none_none": 0.7754496287979888,
+      "adopt_when_rival_not": 0.7292747998925733,
+      "not_when_rival_adopts": 0.1041694772184781,
+      "both_both": 0.36255872946768936,
+      "within_ep_advantage": 0.6251053226740951,
+      "within_ep_p": 0.00019998000199980003,
+      "adopt_gain_vs_none_mean": -0.04617482890541575,
+      "adopt_gain_vs_none_ci": [
+        -0.15085912998094228,
+        0.06870193186981577
+      ],
+      "bilateral_loss_vs_none": -0.4128908993302997,
+      "bilateral_loss_vs_none_ci": [
+        -0.556866391337402,
+        -0.2440804873386198
       ]
     }
   },
