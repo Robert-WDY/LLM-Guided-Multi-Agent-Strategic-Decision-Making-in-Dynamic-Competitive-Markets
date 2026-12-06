@@ -39,11 +39,14 @@ async def run_episode(
     advisor: str | None = None,
     opening: str | None = None,
     advisor_firms: list[int] | None = None,
+    advisor_providers: list[Any] | None = None,
     out_dir: Path | None = None,
 ) -> dict[str, Any]:
     """``opening`` = "nash" or "monopoly" fixes every firm's round-1 price."""
     if len(agents) != spec.n:
         raise ValueError("one agent per firm")
+    if advisor_providers is not None and len(advisor_providers) != spec.n:
+        raise ValueError("one advisor provider slot per firm")
     market = LogitMarket(n=spec.n, scale=spec.scale)
     histories: list[list[RoundRecord]] = [[] for _ in range(spec.n)]
     messages: dict[str, str] = {}
@@ -59,7 +62,9 @@ async def run_episode(
                 history=histories[i],
                 rival_messages={k: v for k, v in messages.items() if k != FIRM_NAMES[i]},
             )
-            if advisor and (advisor_firms is None or i in advisor_firms):
+            if advisor_providers is not None and advisor_providers[i] is not None:
+                obs.advisor = advisor_providers[i](obs)
+            elif advisor and (advisor_firms is None or i in advisor_firms):
                 obs.advisor = advisor_report(market, obs, advisor)
             observations.append(obs)
         if t == 1 and opening is not None:

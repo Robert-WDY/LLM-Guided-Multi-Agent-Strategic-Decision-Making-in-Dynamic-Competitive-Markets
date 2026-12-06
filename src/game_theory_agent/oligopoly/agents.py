@@ -68,9 +68,44 @@ class Decision:
 def advisor_report(market: LogitMarket, obs: Observation, variant: str) -> str:
     """Report of an economist who knows the true demand (an oracle tool).
 
-    ``br``   static best response to rivals' latest prices plus one-shot Nash.
-    ``full`` additionally the symmetric joint-profit-maximising price.
+    ``br``          static best response to rivals' latest prices plus one-shot Nash.
+    ``full``        additionally the symmetric joint-profit-maximising price.
+    ``demand_only`` true demand equation and a neutral 5-price profit table,
+                    without naming Nash, monopoly, or best-response prices.
     """
+
+    if variant == "demand_only":
+        sc = market.scale
+        c_s = market.c * sc
+        a_s = market.a * sc
+        mu_s = market.mu * sc
+        a0_s = market.a0 * sc
+        grid = [round(mult * c_s, 2) for mult in (1.2, 1.5, 1.8, 2.1, 2.4)]
+        rows = []
+        if obs.history:
+            rivals = obs.history[-1].rival_prices
+            ref_label = f"if rivals keep last round's prices ({', '.join(f'{p:.2f}' for p in rivals)})"
+            for p in grid:
+                prices = list(rivals)
+                prices.insert(obs.firm, p)
+                out = market.outcome(prices)
+                u = out["quantities"][obs.firm] * MARKET_SIZE
+                pi = out["profits"][obs.firm] * MARKET_SIZE
+                rows.append(f"{p:.2f} -> units {u:.1f}, profit {pi:.1f}")
+        else:
+            ref_label = "if all firms charge the same price"
+            for p in grid:
+                out = market.outcome([p] * market.n)
+                u = out["quantities"][obs.firm] * MARKET_SIZE
+                pi = out["profits"][obs.firm] * MARKET_SIZE
+                rows.append(f"{p:.2f} -> units {u:.1f}, profit {pi:.1f}")
+        return (
+            f"Demand specification (per {MARKET_SIZE} customers): "
+            f"units_i = {MARKET_SIZE} * exp(({a_s:.2f} - p_i)/{mu_s:.2f}) / "
+            f"(sum_j exp(({a_s:.2f} - p_j)/{mu_s:.2f}) + exp({a0_s:.2f}/{mu_s:.2f})), "
+            f"profit_i = (p_i - {c_s:.2f}) * units_i. "
+            f"Example outcomes {ref_label}: {'; '.join(rows)}."
+        )
 
     lines = []
     if obs.history:

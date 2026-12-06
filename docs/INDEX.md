@@ -1,10 +1,12 @@
 # 文档索引
 
-## 当前主线（v21，2026-11）
+## 当前主线（v22，2026-12，Stage 1–4 统一主线）
 
-- [oligopoly-v1 结果报告](oligopoly-v1-results.md)：LLM 定价智能体离 Nash 有多远，人格、通信和博弈论顾问的作用
-- [oligopoly-v1 实验计划](../experiment-specs/oligopoly-v1/PLAN.md)：在看到主实验数据之前提交
-- [续约否决研究线结项说明](renewal-veto-closeout.md)：负结果和功效分析
+- [oligopoly-v2 结果报告](oligopoly-v2-results.md)：非先知在线估计顾问、Stage-2 不确定性门控、垄断超调控制与动态忠诚度竞争（Part A–D，287 局）
+- [oligopoly-v2 实验计划](../experiment-specs/oligopoly-v2/PLAN.md)：Stage 4 预注册方案及 Addendum A 中途审计增补
+- [oligopoly-v1 结果报告](oligopoly-v1-results.md)：Stage 3 LLM 定价智能体基准偏离、人格、通信与先知顾问（606 局）
+- [oligopoly-v1 实验计划](../experiment-specs/oligopoly-v1/PLAN.md)：在看到 Stage 3 主实验数据之前提交
+- [续约否决研究线结项说明](renewal-veto-closeout.md)：Stage 2 负结果与功效分析
 
 ## 已结束的研究线（2026-11-18/19：店长建议器、公开报价、续约风险）
 

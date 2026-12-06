@@ -148,3 +148,29 @@ def test_alt_prompt_is_paraphrase_with_same_information() -> None:
     assert a != b and "pricing manager" not in b
     assert a.split("This is round")[1] == b.split("This is round")[1]
     assert "1.00" in b and "Firm B" in b
+
+
+def test_demand_only_advisor_hides_equilibrium_labels() -> None:
+    m = LogitMarket(scale=3.2)
+    obs0 = Observation(0, 2, 1, 3.2, [])
+    txt0 = advisor_report(m, obs0, "demand_only")
+    assert "Demand specification" in txt0
+    assert "Nash" not in txt0 and "monopoly" not in txt0 and "1.47" not in txt0
+    assert "4.71" not in txt0 and "6.16" not in txt0
+    obs1 = Observation(0, 2, 2, 3.2, [RoundRecord(1, 5.0, [5.5], 40.0, 72.0)])
+    txt1 = advisor_report(m, obs1, "demand_only")
+    assert "5.50" in txt1 and "profit" in txt1 and "Nash" not in txt1
+
+
+def test_advisor_providers_override_per_firm() -> None:
+    seen = []
+
+    def reply(msgs):
+        seen.append(msgs[0]["content"])
+        return json.dumps({"price": 1.6, "notes": "n"})
+
+    agents = [LLMPricingAgent(ScriptedModel(reply), max_price=5, episode_key=f"p{i}") for i in range(2)]
+    spec = EpisodeSpec("ap", n=2, rounds=2, scale=1.0, window=1)
+    asyncio.run(run_episode(spec, agents, advisor_providers=[lambda o: f"custom-{o.round}", None]))
+    assert any("custom-1" in s for s in seen)
+    assert sum("Advisor report" in s for s in seen) == 2
