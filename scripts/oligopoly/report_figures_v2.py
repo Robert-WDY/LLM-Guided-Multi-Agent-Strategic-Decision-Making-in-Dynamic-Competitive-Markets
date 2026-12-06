@@ -49,15 +49,15 @@ def save(fig, stem: str) -> None:
 def fig_overshooting_controls(cells: dict[str, list[dict]]) -> None:
     order = [
         ("v1:ds-flash-base", "Base\n(no info)", BLUE),
-        ("v1:ds-flash-comm", "Cheap talk\n(no demand)", ORANGE),
-        ("ds-flash-demand-only", "Demand only\n(no equil.)", AQUA),
-        ("ds-flash-comm-demand", "Cheap talk\n+ demand", AQUA),
-        ("v1:ds-flash-advisor-br", "Oracle BR\n(probe)", PURPLE),
+        ("v1:ds-flash-comm", "Cheap talk\n(no dem.)", ORANGE),
+        ("ds-flash-demand-only", "Demand\nonly", AQUA),
+        ("ds-flash-comm-demand", "Talk +\ndemand", AQUA),
+        ("v1:ds-flash-advisor-br", "Oracle\nBR", PURPLE),
     ]
     present = [(k, lbl, col) for k, lbl, col in order if k in cells]
     if not present:
         return
-    fig, axes = plt.subplots(1, 3, figsize=(8.2, 2.7))
+    fig, axes = plt.subplots(1, 3, figsize=(8.4, 2.75))
     x = np.arange(len(present))
     metrics = [
         ("delta", "Collusion index $\\Delta$", 1.0),
@@ -74,14 +74,14 @@ def fig_overshooting_controls(cells: dict[str, list[dict]]) -> None:
             lo_errs.append(max(0.0, m - lo))
             hi_errs.append(max(0.0, hi - m))
             cols.append(col)
-        ax.bar(x, means, color=cols, alpha=0.85, width=0.58)
+        ax.bar(x, means, color=cols, alpha=0.85, width=0.56)
         ax.errorbar(x, means, yerr=[lo_errs, hi_errs], fmt="none", ecolor=INK, elinewidth=1.0, capsize=2.5)
         ax.axhline(0, color=INK2, lw=0.6, ls="--")
         ax.axhline(ref_y, color=INK2, lw=0.6, ls=":")
-        ax.set_xticks(x, [lbl for _, lbl, _ in present], fontsize=6.6)
+        ax.set_xticks(x, [lbl for _, lbl, _ in present], fontsize=6.5)
         ax.set_ylabel(ylabel, fontsize=8)
         ax.grid(axis="y", color=GRID, lw=0.4)
-    fig.tight_layout()
+    fig.tight_layout(w_pad=1.6)
     save(fig, "v2-overshooting-controls")
     plt.close(fig)
 
@@ -90,14 +90,14 @@ def fig_non_oracle(cells: dict[str, list[dict]], analysis: dict) -> None:
     order = [
         ("v1:ds-flash-base", "Base", BLUE),
         ("ds-flash-est-br", "Est. BR\n(ungated)", ORANGE),
-        ("ds-flash-est-gated", "Est. BR\n(Stage-2 gate)", AQUA),
-        ("v1:ds-flash-advisor-br", "Oracle BR\n(upper bound)", PURPLE),
-        ("ds-pro-est-gated", "DS-Pro\nEst. Gated", AQUA),
+        ("ds-flash-est-gated", "Est. BR\n(gated)", AQUA),
+        ("v1:ds-flash-advisor-br", "Oracle BR\n(bound)", PURPLE),
+        ("ds-pro-est-gated", "DS-Pro\n(gated)", AQUA),
     ]
     present = [(k, lbl, col) for k, lbl, col in order if k in cells]
     if not present:
         return
-    fig, axes = plt.subplots(1, 2, figsize=(7.6, 2.8))
+    fig, axes = plt.subplots(1, 2, figsize=(7.8, 2.8))
 
     # Panel A: Final Collusion Index Delta
     x = np.arange(len(present))
@@ -107,7 +107,7 @@ def fig_non_oracle(cells: dict[str, list[dict]], analysis: dict) -> None:
         m = float(vals.mean())
         lo, hi = boot_ci(vals)
         means.append(m); lo_e.append(max(0.0, m - lo)); hi_e.append(max(0.0, hi - m)); cols.append(col)
-    axes[0].bar(x, means, color=cols, alpha=0.85, width=0.55)
+    axes[0].bar(x, means, color=cols, alpha=0.85, width=0.54)
     axes[0].errorbar(x, means, yerr=[lo_e, hi_e], fmt="none", ecolor=INK, elinewidth=1.0, capsize=2.5)
     axes[0].axhline(0, color=INK2, lw=0.6, ls="--")
     axes[0].set_xticks(x, [lbl for _, lbl, _ in present], fontsize=6.8)
@@ -130,7 +130,7 @@ def fig_non_oracle(cells: dict[str, list[dict]], analysis: dict) -> None:
     axes[1].legend(fontsize=7, loc="upper right")
     axes[1].grid(axis="y", color=GRID, lw=0.4)
 
-    fig.tight_layout()
+    fig.tight_layout(w_pad=1.8)
     save(fig, "v2-non-oracle-regret")
     plt.close(fig)
 
